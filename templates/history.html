@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Assessment History</h1>
+    
+    {% if history %}
+        <div class="history-grid">
+            {% for item in history %}
+            <div class="history-item">
+                <span class="history-condition">{{ item.condition }}</span>
+                <span class="history-score">
+                    <span style="font-weight: 300; color: var(--gray);">Score: </span>
+                    <span style="font-weight: 600; color: var(--primary);">{{ item.composite_score }}%</span>
+                </span>
+                <span class="history-level">
+                    <span class="risk-box 
+                        {% if item.risk_level.startswith('High') %}high
+                        {% elif item.risk_level.startswith('Moderate') %}moderate
+                        {% else %}low{% endif %}"
+                        style="padding: 0.25rem 1rem; font-size: 0.875rem;">
+                        {{ item.risk_level }}
+                    </span>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i data-feather="clock"></i>
+            <p>No assessments yet</p>
+            <a href="/" class="generate-btn" style="margin-top: 1rem; display: inline-block; text-decoration: none; padding: 0.75rem 2rem;">
+                Start Your First Assessment
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+feather.replace();
+</script>
+{% endblock %}

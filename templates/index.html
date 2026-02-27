@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Health Risk Assessment</h1>
+    <p style="color: var(--gray); margin-bottom: 2rem;">Upload an endoscopic image and provide patient information for a comprehensive health risk analysis.</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <!-- Image Upload -->
+        <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+            <i data-feather="upload" class="upload-icon"></i>
+            <h3>Upload Endoscopic Image</h3>
+            <p style="color: var(--gray); margin-top: 0.5rem;">Click to browse or drag and drop</p>
+            <input type="file" id="imageInput" name="image" accept="image/*" required style="display: none;" onchange="updateFileName(this)">
+            <div id="fileName" style="margin-top: 1rem; font-size: 0.875rem; color: var(--primary);"></div>
+        </div>
+
+        <div class="form-grid">
+            <!-- Patient Information -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i data-feather="user" style="width: 20px; height: 20px; margin-right: 0.5rem;"></i> Patient Information</h3>
+                
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" min="0" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Smoking Status</label>
+                    <select name="smoking">
+                        <option value="no">Non-smoker</option>
+                        <option value="yes">Current smoker</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Alcohol Consumption</label>
+                    <select name="alcohol">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Abdominal Pain Level</label>
+                    <select name="pain">
+                        <option value="0">None</option>
+                        <option value="1">Mild</option>
+                        <option value="2">Moderate</option>
+                        <option value="3">Noticeable</option>
+                        <option value="4">Severe</option>
+                        <option value="5">Extreme</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Family History of GI Conditions</label>
+                    <select name="family">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Vital & Metabolic Parameters -->
+            <div class="card" style="margin-bottom: 0;">
+                <h3><i data-feather="heart" style="width: 20px; height: 20px; margin-right: 0.5rem;"></i> Vital & Metabolic Parameters</h3>
+                
+                <div class="form-group">
+                    <label>Systolic BP (mmHg)</label>
+                    <input type="number" name="systolic_bp" min="70" max="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Diastolic BP (mmHg)</label>
+                    <input type="number" name="diastolic_bp" min="40" max="130" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Fasting Glucose (mg/dL)</label>
+                    <input type="number" name="fasting_glucose" min="60" max="300" required>
+                </div>
+
+                <div class="form-group">
+                    <label>HbA1c (%)</label>
+                    <input type="number" step="0.1" name="hba1c" min="4.0" max="14.0" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="generate-section">
+            <button type="submit" class="generate-btn">
+                <i data-feather="bar-chart-2"></i>
+                Generate Risk Report
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+function updateFileName(input) {
+    const fileName = input.files[0]?.name;
+    const fileNameDiv = document.getElementById('fileName');
+    if (fileName) {
+        fileNameDiv.innerHTML = `Selected: ${fileName}`;
+    }
+}
+
+// Initialize Feather Icons after content load
+document.addEventListener('DOMContentLoaded', function() {
+    feather.replace();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Gastrointestinal Diagnosis -->
+<div class="card">
+    <h2>Gastrointestinal Diagnosis</h2>
+    <div class="assessment-grid">
+        <div class="image-section">
+            <img src="/{{ image_path }}" alt="Endoscopic Image" class="small-preview">
+            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--gray);">Uploaded Image</p>
+        </div>
+        <div class="assessment-summary">
+            <div class="risk-box
+                {% if visual_level == 'High Risk' %}high
+                {% elif visual_level == 'Moderate Risk' %}moderate
+                {% else %}low{% endif %}">
+                {{ predicted_condition }}
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <p><strong>Model Confidence:</strong> <span style="color: var(--primary);">{{ visual_score }}%</span></p>
+                <p><strong>Clinical Severity:</strong> {{ visual_level }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Systemic Risk Screening -->
+<div class="card">
+    <h2>Systemic Risk Screening</h2>
+    <div class="systemic-grid">
+        <!-- Cardiovascular Risk -->
+        <div class="systemic-box">
+            <h4><i data-feather="activity" style="width: 16px; height: 16px; margin-right: 0.5rem;"></i>Cardiovascular Risk</h4>
+            <p class="risk-value">{{ cardio_score }}%</p>
+            {% if cardio_score > 50 %}
+                <p class="reason">
+                    ⚠️ Elevated risk due to:
+                    {% if systolic_bp > 130 or diastolic_bp > 85 %}high blood pressure{% endif %}
+                    {% if smoking == 1 %}
+                        {% if systolic_bp > 130 or diastolic_bp > 85 %} and {% endif %}
+                        active smoking
+                    {% endif %}
+                    
+                </p>
+            {% else %}
+                <p class="reason">✓ Within normal range</p>
+            {% endif %}
+        </div>
+
+        <!-- Metabolic Risk -->
+        <div class="systemic-box">
+            <h4><i data-feather="droplet" style="width: 16px; height: 16px; margin-right: 0.5rem;"></i>Metabolic Risk</h4>
+            <p class="risk-value">{{ metabolic_score }}%</p>
+            {% if metabolic_score > 50 %}
+                <p class="reason">
+                    ⚠️ Elevated risk due to:
+                    {% if fasting_glucose > 110 %}elevated glucose{% endif %}
+                    {% if hba1c > 5.7 %}
+                        {% if fasting_glucose > 110 %} and {% endif %}
+                        increased HbA1c
+                    {% endif %}
+                    {% if alcohol == 1 %}
+                        {% if fasting_glucose > 110 or hba1c > 5.7 %} and {% endif %}
+                        alcohol consumption
+                    {% endif %}
+                </p>
+            {% else %}
+                <p class="reason">✓ Within normal range</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Composite Health Risk Index -->
+<div class="card">
+    <h2>Composite Health Risk Index</h2>
+    <div style="text-align: center; padding: 2rem;">
+        <div class="risk-box
+            {% if composite_level.startswith('High') %}high
+            {% elif composite_level.startswith('Moderate') %}moderate
+            {% else %}low{% endif %}"
+            style="font-size: 2rem; margin-bottom: 1rem;">
+            {{ composite_score }}%
+        </div>
+        <p style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">{{ composite_level }}</p>
+        <p style="color: var(--gray);">Integrated assessment from all health parameters</p>
+    </div>
+</div>
+
+<!-- AI Clinical Interpretation -->
+<div class="card">
+    <h2><i data-feather="cpu" style="width: 24px; height: 24px; margin-right: 0.5rem;"></i>AI Clinical Interpretation</h2>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--dark);">{{ explanation }}</p>
+</div>
+
+<!-- Complete Clinical Report -->
+<div class="card clinical-report">
+    <h2><i data-feather="file-text" style="width: 24px; height: 24px; margin-right: 0.5rem;"></i>Clinical Consultation</h2>
+    <p style="white-space: pre-line; font-size: 1rem; line-height: 1.8;">{{ llm_response }}</p>
+</div>
+
+<div style="text-align: center; margin: 3rem 0;">
+    <a href="/" class="generate-btn" style="text-decoration: none;">
+        <i data-feather="chevron-left"></i>
+        New Assessment
+    </a>
+</div>
+
+<script>
+feather.replace();
+</script>
+{% endblock %}
