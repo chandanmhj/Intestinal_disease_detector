@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block metadata %}
     <title>MediPredict AI | Health Risk Assessment</title>
+    <meta name="description" content="Explore a research prototype that combines endoscopy images and symptom models for health risk assessment. For educational use only.">
+    <meta property="og:title" content="MediPredict AI | Health Risk Assessment">
+    <meta property="og:description" content="Explore a research prototype that combines endoscopy images and symptom models for health risk assessment. For educational use only.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="MediPredict AI | Health Risk Assessment">
+    <meta name="twitter:description" content="Explore a research prototype that combines endoscopy images and symptom models for health risk assessment. For educational use only.">
+    {% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
